@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by peer-calibrated implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="scope" aria-hidden="true"><span class="sweep"></span><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what a token would be worth if the record stayed as it is.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="panel model" id="model"></section>
+
+<main id="board-view">
+  <section class="panel controls" aria-label="Board filters">
+    <label class="ctl grow">Search
+      <input id="q" type="search" placeholder="Name or slug, e.g. morpho">
+    </label>
+    <label class="ctl">Category
+      <select id="cat"></select>
+    </label>
+    <label class="ctl">Chain
+      <select id="chain"></select>
+    </label>
+    <label class="ctl">Min TVL
+      <select id="mintvl">
+        <option value="0">Any</option>
+        <option value="10000000">$10M+</option>
+        <option value="25000000">$25M+</option>
+        <option value="50000000">$50M+ (floor)</option>
+        <option value="100000000">$100M+</option>
+      </select>
+    </label>
+    <label class="ctl check">
+      <input id="watchonly" type="checkbox"> Watchlist only
+    </label>
+    <div class="count" id="count"></div>
+  </section>
+
+  <section class="panel tablewrap">
+    <table id="board">
+      <thead><tr id="headrow"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches these filters. Clear the search or widen the TVL floor.</p>
+  </section>
+
+  <section class="panel" id="calibration"></section>
+  <section class="panel" id="live"></section>
+</main>
+
+<main id="detail-view" hidden></main>
+
+<footer>
+  <p>Implied value is this model's claim, calibrated from live-token peers in the same snapshot. It is not a prediction that a token will launch, and it is not financial advice. A protocol on this board <em>records no token</em> in the snapshot; that is not proof it has none. Farm plans are starting points: verify contracts, points pages and risks yourself before depositing anything.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
